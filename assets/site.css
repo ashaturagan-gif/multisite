@@ -35,6 +35,12 @@ header{position:sticky;top:0;z-index:10;background:rgba(2,11,34,.86);backdrop-fi
 .tile b{font:500 22px/1.15 var(--serif);margin-top:8px;hyphens:auto;max-width:100%}.ts{font-size:13px;line-height:1.4;color:var(--m);margin:7px 0 12px;max-width:170px;text-wrap:balance}
 .go{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--gold2);border-radius:50%;color:var(--gold);margin-top:auto;font-size:15px;line-height:1}
 .tile:last-child:nth-child(odd){grid-column:1/-1}.tile:last-child:nth-child(odd) .tp{aspect-ratio:2.300}.tile:last-child:nth-child(odd) .tp img{object-position:50% 60%}
+/* золотая подсветка карточек на главной */
+.glow{isolation:isolate;gap:22px 18px;padding:10px 0 26px}.glow .tile{overflow:visible;border-color:#F3D3A0;box-shadow:0 0 0 1px #F3D3A0,0 6px 0 1px #A87840;transition:transform .15s,box-shadow .15s}
+.glow .tile:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;box-shadow:0 0 14px 3px rgba(255,226,170,.85),0 6px 34px 6px rgba(240,184,100,.6);animation:glow 2.400s ease-in-out infinite}
+.glow .tp{border-radius:14px 14px 0 0}.glow .go{background:var(--gt);color:#0A1734;border:0;font-weight:600}
+.glow .tile:active{transform:translateY(4px);box-shadow:0 0 0 1px #FFF0D2,0 2px 0 1px #A87840}
+@keyframes glow{50%{opacity:.5}}
 /* баннер с командой */
 .band{position:relative;background:linear-gradient(#0B2C66,#061A41);border-bottom:1px solid var(--gold2);overflow:hidden}
 .band:before{content:"";display:block;aspect-ratio:2.100;background:url(/assets/img/people.webp) 40% 0/cover}
@@ -48,17 +54,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(2,11,34,.86);backdrop-fi
 .duo{display:grid;gap:16px}.ask,.con{padding:24px 20px}.ask p{color:var(--m);margin:8px 0 14px}.ask a{display:flex;justify-content:space-between;gap:12px;padding:16px 2px;border-top:1px solid var(--ln);color:var(--t);text-decoration:none;font-weight:500}.ask a:last-child{padding-bottom:0}.ask i{color:var(--gold)}
 .con div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid transparent;border-radius:99px;background:var(--gt);color:#0A1734;font:600 15px/1.25 Montserrat,sans-serif;text-decoration:none;cursor:pointer;text-align:center}.ghost{background:none;color:var(--gold);border-color:var(--gold2)}.wa{background:var(--wa);color:#062511}
-/* главная-картинка */
-.pict{position:relative;isolation:isolate;max-width:1290px;margin:auto;line-height:0;overflow:hidden}.pict img{position:relative;z-index:-2;width:100%;height:auto;display:block}.pict a{position:absolute;border-radius:12px}
-/* карточки разделов на главной: --u это 1% ширины картинки, поэтому подсветка одинакова на телефоне и компьютере */
-.pict{--u:min(1vw,12.900px)}.pict .card{display:block;padding:0;overflow:visible;border:0;border-radius:calc(var(--u)*1.150);background-color:transparent;background-image:url(/assets/img/main2.jpg);background-repeat:no-repeat;box-shadow:0 0 0 calc(var(--u)*.3) #F3D3A0,0 calc(var(--u)*.75) 0 calc(var(--u)*.2) #A87840;transition:transform .15s,box-shadow .15s}
-.pict .card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;box-shadow:0 0 calc(var(--u)*2) calc(var(--u)*.7) rgba(255,226,170,.95),0 calc(var(--u)*.8) calc(var(--u)*6) calc(var(--u)*1.600) rgba(240,184,100,.75);animation:glow 2.400s ease-in-out infinite}
-.pict .card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(255,255,255,.2),transparent 24%);box-shadow:inset 0 calc(var(--u)*.2) calc(var(--u)*.3) rgba(255,255,255,.75)}
-.pict .card:hover{filter:brightness(1.1)}.pict .card:active{transform:translateY(calc(var(--u)*.5));box-shadow:0 0 0 calc(var(--u)*.3) #FFF0D2,0 calc(var(--u)*.2) 0 calc(var(--u)*.2) #A87840}
-.pict .cta{border-radius:99px;box-shadow:0 0 calc(var(--u)*2.500) rgba(255,220,160,.6)}
-@keyframes glow{50%{opacity:.5}}
-.pict+.wrap{padding-bottom:0}
-.mini{border:0;background:var(--bg);padding:10px 18px 26px;text-align:center}.mini .lang{justify-content:center}.mini p{text-align:center!important;margin-top:4px}
 /* внутренние страницы */
 .ban{background:linear-gradient(90deg,rgba(2,11,34,.12) 45%,rgba(2,11,34,.5) 75%),url(/assets/img/hero.webp) 0 100%/auto 170% no-repeat,var(--bg);border-bottom:1px solid var(--ln)}
 .bw{max-width:1240px;margin:auto;padding:22px 18px 26px;display:flex;flex-direction:column-reverse;gap:20px}

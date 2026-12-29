@@ -7,11 +7,6 @@ const T = {
 };
 const PIC = { company: 'company', molecule: 'product', goods: 'product', lotus: 'beauty', gift: 'bonus', chart: 'bonus', people: 'team' };
 const pic = f => PIC[f.icon] ? `/assets/img/${PIC[f.icon]}.webp` : href(f.photos?.[0]);
-// Главная на русском: картинка assets/img/main2.jpg целиком, поверх неё ссылки [раздел, x, y, ширина, высота, вид] в пикселях картинки.
-// Вид card: карточка раздела с золотой подсветкой, cta: золотая кнопка, без вида: невидимая ссылка
-const W = 1290, H = 2040, SPOTS = [['company', 350, 20, 118, 60], ['molecule', 486, 20, 114, 60], ['lotus', 616, 20, 106, 60], ['gift', 739, 20, 168, 60], ['people', 924, 20, 106, 60], ['join', 1054, 24, 212, 50], ['company', 54, 424, 260, 53],
-  ['molecule', 39, 723, 394, 208, 'card'], ['lotus', 448, 723, 394, 208, 'card'], ['gift', 857, 723, 394, 208, 'card'], ['company', 243, 946, 394, 208, 'card'], ['people', 652, 946, 394, 208, 'card'], ['join', 32, 1733, 400, 63, 'cta']];
-const crop = (x, y, w, h) => `background-size:${W / w * 100}% ${H / h * 100}%;background-position:${x / (W - w) * 100}% ${y / (H - h) * 100}%`;
 const app = $('#app'), cache = {}; let set, folders, partner, run = 0;
 const route = () => { const p = location.pathname.split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x) } catch { return x } }); const lang = p[0] === 'kk' ? (p.shift(), 'kk') : 'ru'; const slug = p[0] && p[0] !== 'r' ? p.shift().toLowerCase() : ''; const inr = p.shift() === 'r'; return { lang, slug, folder: inr ? p[0] : '', item: inr ? p[1] : '' } };
 const to = (r, f = '', i = '') => '/' + [r.lang === 'kk' && 'kk', r.slug, f && 'r', f, i].filter(Boolean).map(encodeURIComponent).join('/');
@@ -44,7 +39,7 @@ async function show() {
       ${(o.videos || []).length ? `<section><h2>${t.video}</h2><div class="vids">${o.videos.map(v => { const e = embed(v); return !e ? '' : e.frame ? `<iframe class="${e.tall ? 'tall' : ''}" src="${esc(e.frame)}" title="${t.video}" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : e.file ? `<video src="${esc(e.file)}" controls playsinline preload="metadata"></video>` : `<a class="btn ghost" href="${esc(e.link)}" target="_blank" rel="noopener">▶ ${t.video}</a>` }).join('')}</div></section>` : ''}
       ${(o.files || []).length ? `<section><h2>${t.docs}</h2>${o.files.map(d => href(d.u) ? `<a class="file" href="${esc(href(d.u))}" target="_blank" rel="noopener">${esc(d.t || t.doc)}</a>` : '').join('')}</section>` : ''}`;
     const note = o => L(o, 'note') ? `<p class="note">${esc(L(o, 'note'))}</p>` : '';
-    let main; const pict = !cur && r.lang === 'ru';
+    let main;
     const ban = (o, x, back, bt) => `<div class="ban"><div class="bw"><div class="bt"><a class="back" href="${back}">${bt}</a><h1>${esc(L(o, 'title'))}</h1><i class="rule"></i><p>${esc(L(o, 'short'))}</p></div><div class="bp${o === x ? '' : ' bi'}">${o === x && pic(x) ? `<img src="${esc(pic(x))}" alt="">` : ''}<span class="ti">${icon(x.icon)}</span></div></div></div>`;
     if (it) main = `<main>${ban(it, fo, to(r, fo.id), '← ' + esc(L(fo, 'title')))}<div class="wrap">${media(it)}${note(it)}</div></main>`;
     else if (fo) main = `<main>${ban(fo, fo, to(r), t.all)}<div class="wrap">${media(fo)}
@@ -55,18 +50,13 @@ async function show() {
     else {
       const who = p ? `<section class="who"><span class="ava">${/^data:image\//.test(p.photo) ? `<img src="${esc(p.photo)}" alt="">` : esc(p.name[0])}</span><div><small>${t.cons}</small><b>${esc(p.name)}</b>${c.city ? `<span>${esc(c.city)}</span>` : ''}</div></section>${text(L(c, 'about')) ? `<div class="bio">${text(L(c, 'about'))}</div>` : ''}` : '';
       const con = [wa && `<a class="btn wa" href="${waL(t.hi)}" target="_blank" rel="noopener">${t.wa}</a>`, tel && `<a class="btn ghost" href="tel:+${tel}">${t.call}</a>`, ...(c.links || []).map(l => href(l.u) ? `<a class="btn gold" href="${esc(href(l.u))}" target="_blank" rel="noopener">${esc(l.t)}</a>` : ''), ...Object.entries(SOC).map(([k, n]) => social(k, c[k]) ? `<a class="btn ghost" href="${esc(social(k, c[k]))}" target="_blank" rel="noopener">${n}</a>` : '')].filter(Boolean).join('');
-      const by = k => k === 'join' ? jh : (x => x && `href="${to(r, x.id)}"`)(f.find(x => x.icon === k)), nm = k => k === 'join' ? t.join : L(f.find(x => x.icon === k), 'title');
-      if (pict) main = `<main><h1 class="sr">${esc(co)}. ${esc(L(s, 'title'))}</h1><div class="pict"><img src="/assets/img/main2.jpg" width="${W}" height="${H}" alt="${esc(co)}. ${esc(L(s, 'intro'))}" fetchpriority="high">${SPOTS.map(([k, x, y, w, h, v]) => by(k) ? `<a ${by(k)}${v ? ` class="${v}"` : ''} aria-label="${esc(nm(k))}" style="left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${h / H * 100}%${v === 'card' ? ';' + crop(x, y, w, h) : ''}"></a>` : '').join('')}</div>
-      ${who ? `<div class="wrap">${who}</div>` : ''}
-      ${wa || con ? `<div class="wrap duo">${wa ? `<section class="ask"><h2>${t.ask}</h2><p>${t.askp}</p>${t.q.map(q => `<a href="${waL(q[1])}" target="_blank" rel="noopener">${q[0]}<i>→</i></a>`).join('')}</section>` : ''}
-      ${con ? `<section class="con"><h2>${t.contacts}</h2><div>${con}</div></section>` : ''}</div>` : ''}</main>`;
-      else main = `<main><section class="hero"><div class="hi"><h1><span>${esc(co)}</span><em>${esc(L(s, 'title'))}</em></h1><i class="rule"></i><p>${esc(L(s, 'intro')).replace(/\n/g, '<br>')}</p><button class="pill" data-to="razdely">${t.more} <i>→</i></button></div></section>
-      <div class="wrap up">${who}<h2 class="sr">${t.pick}</h2><div class="tiles" id="razdely" style="--n:${Math.min(f.length, 5)}">${f.map(tile).join('')}</div></div>
+      main = `<main><section class="hero"><div class="hi"><h1><span>${esc(co)}</span><em>${esc(L(s, 'title'))}</em></h1><i class="rule"></i><p>${esc(L(s, 'intro')).replace(/\n/g, '<br>')}</p><button class="pill" data-to="razdely">${t.more} <i>→</i></button></div></section>
+      <div class="wrap up">${who}<h2 class="sr">${t.pick}</h2><div class="tiles glow" id="razdely" style="--n:${Math.min(f.length, 5)}">${f.map(tile).join('')}</div></div>
       <section class="band"><div class="bdt"><h2>${t.band} <em>${esc(co)}</em></h2><p>${esc(L(s, 'band') || t.bandp)}</p><a class="pill full" ${jh}>${t.joint} <i>→</i></a></div></section>
       ${wa || con ? `<div class="wrap duo">${wa ? `<section class="ask"><h2>${t.ask}</h2><p>${t.askp}</p>${t.q.map(q => `<a href="${waL(q[1])}" target="_blank" rel="noopener">${q[0]}<i>→</i></a>`).join('')}</section>` : ''}
       ${con ? `<section class="con"><h2>${t.contacts}</h2><div>${con}</div></section>` : ''}</div>` : ''}</main>`;
     }
-    app.innerHTML = pict ? `${main}<footer class="mini"><nav class="lang" aria-label="Тіл / Язык">${lng('ru', 'РУС')}${lng('kk', 'ҚАЗ')}</nav><p>${esc(L(s, 'disc'))}</p></footer>` : `${head}${main}<footer><div class="ft">${['diamond', 'lotus', 'growth', 'heart'].map((k, i) => `<div class="fe">${icon(k)}<span>${t.feat[i]}</span></div>`).join('')}<a class="logo" href="${to(r)}" aria-label="${esc(co)}">${word(1)}</a></div><p>${esc(L(s, 'disc'))}</p></footer>${wa && cur ? `<div class="bar"><a class="btn wa" href="${waL(t.about(name))}" target="_blank" rel="noopener">${t.wa}</a></div>` : ''}`;
+    app.innerHTML = `${head}${main}<footer><div class="ft">${['diamond', 'lotus', 'growth', 'heart'].map((k, i) => `<div class="fe">${icon(k)}<span>${t.feat[i]}</span></div>`).join('')}<a class="logo" href="${to(r)}" aria-label="${esc(co)}">${word(1)}</a></div>${L(s, 'disc') ? `<p>${esc(L(s, 'disc'))}</p>` : ''}</footer>${wa && cur ? `<div class="bar"><a class="btn wa" href="${waL(t.about(name))}" target="_blank" rel="noopener">${t.wa}</a></div>` : ''}`;
     const q = $('.find'); if (q) q.oninput = () => { let n = 0; $$('.card').forEach(x => { x.hidden = !x.textContent.toLowerCase().includes(q.value.trim().toLowerCase()); n += !x.hidden }); $('.none').hidden = n > 0 };
   } catch (e) { if (me !== run) return; console.error(e); app.innerHTML = `<main class="wrap center"><p>${t.err}</p><button class="btn" id="re">${t.again}</button></main>`; $('#re').onclick = show }
 }
