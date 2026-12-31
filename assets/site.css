@@ -102,3 +102,5 @@ footer p{max-width:1204px;margin:24px auto 0;color:#A9B7D3;font-size:13px;text-a
 @media(min-width:700px){.tile:last-child:nth-child(odd) .tp:has(img){aspect-ratio:.88}}
 @media(min-width:1080px){.tile:has(.tp img){padding-bottom:20px}.tp:has(img)~b{margin-top:8px}.tp:has(img)~.ts{font-size:14px;margin-top:6px}}
 .bp:has(img[src*="team-xaura"]){aspect-ratio:1.5}
+/* вертикальная видеоинструкция */
+.vids video[src*="kak-polzovatsya"]{aspect-ratio:9/16;max-width:340px;margin:0 auto;display:block}
