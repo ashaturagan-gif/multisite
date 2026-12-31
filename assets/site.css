@@ -88,3 +88,5 @@ footer p{max-width:1204px;margin:24px auto 0;color:#A9B7D3;font-size:13px;text-a
 /* полоска партнёра на его странице */
 .mine{background:#F6DDB6;color:#0A1734;padding:14px 18px;display:grid;gap:12px;justify-items:center;text-align:center}.mine p{margin:0;font-size:15px}.mine div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.mine .btn{min-height:44px;padding:8px 16px;font-size:14px;background:#0A1734;color:#fff}.mine .wa{background:var(--wa);color:#062511}.mine .ghost{background:none;color:#0A1734;border-color:#0A1734}
 .toast{position:fixed;z-index:99;left:50%;bottom:24px;transform:translateX(-50%);background:#0A1734;color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 20px}
+/* на фото здания значок закрывал бы вывеску */
+.bp:has(img[src*="company"]) .ti,.bp:has(img[src*="company"]):after{display:none}
