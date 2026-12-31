@@ -92,4 +92,12 @@ footer p{max-width:1204px;margin:24px auto 0;color:#A9B7D3;font-size:13px;text-a
 .bp:has(img[src*="company"]) .ti,.bp:has(img[src*="company"]):after{display:none}
 /* фото продукции: показываем целиком, без затемнения и значка поверх */
 .bp:has(img[src*="-xaura"]){aspect-ratio:1.38}.bp:has(img[src*="-xaura"]) .ti,.bp:has(img[src*="-xaura"]):after{display:none}
-.tp:has(img[src*="-xaura"]){-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+/* карточки с фото: около 70% фото, около 30% тёмный низ с текстом */
+.tile:has(.tp img){padding-bottom:12px}
+.tile .tp:has(img){position:relative;flex:1 0 auto;aspect-ratio:.88;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.tp:has(img) img{position:absolute;inset:0}.tp img[src*="beauty-xaura"]{object-position:50% 50%}
+.tp:has(img)~.ti,.tp:has(img)~.go{display:none}
+.tp:has(img)~b{font-size:clamp(17px,5vw,22px);margin-top:4px;hyphens:manual}.tp:has(img)~.ts{font-size:12.500px;line-height:1.28;margin:4px 0 0}
+.tile:last-child:nth-child(odd) .tp:has(img){aspect-ratio:1.700}
+@media(min-width:700px){.tile:last-child:nth-child(odd) .tp:has(img){aspect-ratio:.88}}
+@media(min-width:1080px){.tile:has(.tp img){padding-bottom:20px}.tp:has(img)~b{margin-top:8px}.tp:has(img)~.ts{font-size:14px;margin-top:6px}}
