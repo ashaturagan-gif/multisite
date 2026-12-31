@@ -101,10 +101,4 @@ footer p{max-width:1204px;margin:24px auto 0;color:#A9B7D3;font-size:13px;text-a
 .tile:last-child:nth-child(odd) .tp:has(img){aspect-ratio:1.700}
 @media(min-width:700px){.tile:last-child:nth-child(odd) .tp:has(img){aspect-ratio:.88}}
 @media(min-width:1080px){.tile:has(.tp img){padding-bottom:20px}.tp:has(img)~b{margin-top:8px}.tp:has(img)~.ts{font-size:14px;margin-top:6px}}
-/* фото команды широкое: карточка на всю ширину, чтобы были видны все */
 .bp:has(img[src*="team-xaura"]){aspect-ratio:1.5}
-.tiles{grid-auto-flow:dense}
-.tile:has(img[src*="team-xaura"]){grid-column:span 2}.tile .tp:has(img[src*="team-xaura"]){aspect-ratio:1.5!important}
-@media(max-width:699px){.tile:has(img[src*="team-xaura"])~.tile:last-child:nth-child(odd){grid-column:auto}.tile:has(img[src*="team-xaura"])~.tile:last-child:nth-child(odd) .tp:has(img){aspect-ratio:.88}
-.tile:has(img[src*="team-xaura"])~.tile:last-child:nth-child(even){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
-@media(min-width:1080px){.tiles:has(img[src*="team-xaura"]){grid-template-columns:repeat(4,minmax(0,1fr))}.tile .tp:has(img[src*="team-xaura"]){aspect-ratio:1.78!important}}
